@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 | Avishek Kumar Mandal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-blueprint: #040d1a;
+      --bg-panel: rgba(8, 24, 48, 0.8);
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.18);
+      --gold: #fbbf24;
+      --gold-glow: rgba(251, 191, 36, 0.45);
+      --steel: #94a3b8;
+      --white: #f8fafc;
+      --grid-major: rgba(0, 240, 255, 0.11);
+      --grid-minor: rgba(0, 240, 255, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-blueprint);
+      color: var(--white);
+      font-family: 'Inter', 'JetBrains Mono', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Animated Blueprint Grid Background */
+    .cad-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      pointer-events: none;
+    }
+
+    /* Laser Scanner Line */
+    .scanner-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 15px var(--cyan);
+      opacity: 0.45;
+      z-index: 1;
+      animation: scanDown 7s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanDown {
+      0% { transform: translateY(-10vh); }
+      100% { transform: translateY(110vh); }
+    }
+
+    /* Canvas Layers */
+    #mesh-canvas, #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #mesh-canvas { z-index: 1; }
+    #fireworks-canvas { z-index: 3; }
+
+    /* Top Title Block Header */
+    .cad-header {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--cyan-dim);
+      background: rgba(4, 13, 26, 0.86);
+      backdrop-filter: blur(8px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+
+    .cad-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .cad-badge {
+      padding: 4px 10px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .cad-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cad {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 7px 14px;
+      font-family: 'JetBrains Mono', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-cad:hover {
+      background: var(--cyan);
+      color: var(--bg-blueprint);
+      box-shadow: 0 0 16px var(--cyan-dim);
+    }
+
+    .btn-gold {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold);
+      color: var(--bg-blueprint);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    /* Main Container */
+    .main-stage {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      padding: 28px 20px 145px;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Corner Brackets Card */
+    .blueprint-card {
+      position: relative;
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--cyan-dim);
+      backdrop-filter: blur(12px);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(0, 240, 255, 0.04);
+      animation: fadeScaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .blueprint-card::before, .blueprint-card::after,
+    .corner-bl, .corner-br {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--cyan);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .blueprint-card::before { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+    .blueprint-card::after { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+    .corner-bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+    .corner-br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Section Titles */
+    .project-tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 20%, var(--cyan) 65%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+    }
+
+    .hero-subtitle {
+      text-align: center;
+      color: var(--steel);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      max-width: 720px;
+      margin: 0 auto 30px;
+      line-height: 1.65;
+    }
+
+    /* Live Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 640px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .time-node {
+      position: relative;
+      background: rgba(4, 13, 26, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 20px 12px;
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .time-node:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 25px rgba(0, 240, 255, 0.15);
+    }
+
+    .time-val {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--white);
+      text-shadow: 0 0 20px rgba(0, 240, 255, 0.55);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.16em;
+      margin-top: 8px;
+      display: block;
+      text-transform: uppercase;
+    }
+
+    .stress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 0.5s ease;
+    }
+
+    .status-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--steel);
+      border-top: 1px dashed rgba(0, 240, 255, 0.25);
+      padding-top: 18px;
+    }
+
+    .status-footer span strong {
+      color: var(--gold);
+    }
+
+    /* Celebration View */
+    .hidden {
+      display: none !important;
+    }
+
+    .celebration-card {
+      border-color: rgba(251, 191, 36, 0.45);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(251, 191, 36, 0.08);
+    }
+
+    .celebration-card::before, .celebration-card::after,
+    .celebration-card .corner-bl, .celebration-card .corner-br {
+      border-color: var(--gold);
+    }
+
+    .year-banner {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 8.5vw, 5.8rem);
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #fffbeb 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.55));
+      animation: pulseGlow 2.4s ease-in-out infinite alternate;
+      margin-bottom: 4px;
+    }
+
+    @keyframes pulseGlow {
+      from { filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.4)); transform: scale(1); }
+      to { filter: drop-shadow(0 0 36px rgba(251, 191, 36, 0.85)); transform: scale(1.02); }
+    }
+
+    .from-banner {
+      text-align: center;
+      margin: 12px auto 22px;
+      font-family: 'JetBrains Mono', sans-serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      padding: 10px 22px;
+      display: table;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.08);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.15);
+    }
+
+    .greeting-note-box {
+      background: rgba(4, 13, 26, 0.78);
+      border-left: 4px solid var(--gold);
+      border-right: 1px solid rgba(251, 191, 36, 0.2);
+      border-top: 1px solid rgba(251, 191, 36, 0.2);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+      padding: 22px 26px;
+      line-height: 1.8;
+      font-size: clamp(0.96rem, 1.7vw, 1.08rem);
+      color: #e2e8f0;
+    }
+
+    .greeting-note-title {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .note-signature {
+      margin-top: 14px;
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .celebration-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    /* SEPARATE DEDICATED QUOTES CARD */
+    .quotes-card {
+      padding: clamp(22px, 3.5vw, 34px);
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .quotes-card.celebrating-quotes {
+      border-color: rgba(251, 191, 36, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(251, 191, 36, 0.05);
+    }
+
+    .quotes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
+
+    .quote-stage {
+      min-height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px 6px;
+    }
+
+    .quote-text {
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.75;
+      font-style: italic;
+      text-align: center;
+      max-width: 860px;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.5s ease;
+    }
+
+    .quote-text.transitioning-out {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.98);
+      filter: blur(4px);
+    }
+
+    .quote-text.transitioning-in {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+      filter: blur(4px);
+    }
+
+    .quote-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(0, 240, 255, 0.2);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Animated SVG Bridge & Skyline Footer */
+    .skyline-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 130px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+
+    .draw-beam {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawBlueprint 4s ease-out forwards;
+    }
+
+    .draw-cable {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: drawBlueprint 3.5s ease-out 0.8s forwards;
+    }
+
+    @keyframes drawBlueprint {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .celebrating-skyline .draw-beam {
+      stroke: var(--gold);
+      filter: drop-shadow(0 0 6px var(--gold-glow));
+    }
+
+    .celebrating-skyline .draw-cable {
+      stroke: #fde68a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Layers -->
+  <div class="cad-grid"></div>
+  <div class="scanner-line"></div>
+  <canvas id="mesh-canvas"></canvas>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Top Header -->
+  <header class="cad-header">
+    <div class="cad-meta">
+      <span class="cad-badge">DWG NO: NY-2027</span>
+      <span>FROM: AVISHEK KUMAR MANDAL</span>
+      <span id="status-indicator">STATUS: COUNTDOWN IN PROGRESS</span>
+    </div>
+    <div class="cad-controls">
+      <button class="btn-cad" id="btn-audio">🔊 Audio FX: OFF</button>
+      <button class="btn-cad btn-gold" id="btn-preview">⚡ Preview Celebration (Test Midnight)</button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="main-stage">
+
+    <!-- CARD 1A: COUNTDOWN SECTION -->
+    <section id="countdown-section" class="blueprint-card">
+      <span class="corner-bl"></span>
+      <span class="corner-br"></span>
+
+      <div class="project-tag">TRANSITION SEQUENCE // 2026 ➔ 2027</div>
+      <h1 class="hero-title">New Year 2027 Countdown</h1>
+      <p class="hero-subtitle">
+        Preparing to raise bold, towering aspirations for 2027 upon the reinforced foundation of 2026’s lessons and resilience.
+      </p>
+
+      <div class="countdown-grid">
+        <div class="time-node">
+          <span class="time-val" id="cd-days">00</span>
+          <span class="time-label">Days</span>
+          <div class="stress-bar" id="bar-days" style="width: 100%"></div>
+        </div>
+        <div class="time-node">
+          <span class="time-val" id="cd-hours">00</span>
+          <span class="time-label">Hours</span>
+          <div class="stress-bar" id="bar-hours" style="width: 50%"></div>
+        </div>
+        <div class="time-node">
+          <span class="time-val" id="cd-mins">00</span>
+          <span class="time-label">Minutes</span>
+          <div class="stress-bar" id="bar-mins" style="width: 50%"></div>
+        </div>
+        <div class="time-node">
+          <span class="time-val" id="cd-secs">00</span>
+          <span class="time-label">Seconds</span>
+          <div class="stress-bar" id="bar-secs" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <div class="status-footer">
+        <span>FOUNDATION: <strong>REINFORCED</strong></span>
+        <span>BALANCE: <strong>EQUILIBRIUM</strong></span>
+        <span>TARGET EPOCH: <strong>JAN 01, 2027 00:00:00</strong></span>
+      </div>
+    </section>
+
+    <!-- CARD 1B: NEW YEAR GREETING SECTION -->
+    <section id="celebration-section" class="blueprint-card celebration-card hidden">
+      <span class="corner-bl"></span>
+      <span class="corner-br"></span>
+
+      <div class="project-tag" style="color: var(--gold);">MILESTONE ACHIEVED // HAPPY NEW YEAR</div>
+      <div class="year-banner">2027</div>
+      <h1 class="hero-title" style="margin-bottom: 4px;">Happy New Year 2027!</h1>
+
+      <div class="from-banner">✨ Happy New Year from Avishek Kumar Mandal ✨</div>
+
+      <div class="greeting-note-box">
+        <div class="greeting-note-title">📐 A New Year Note for 2027:</div>
+        <p>
+          Just as every enduring landmark demands a deep, unshakeable foundation, balanced load distribution, and resilient materials—may the year <strong>2027</strong> reinforce every pillar of your life with quiet strength and clarity.
+        </p>
+        <p style="margin-top: 12px;">
+          May you gracefully absorb every shock and pressure that comes your way, keeping an effortless equilibrium between ambition and peace. Here’s to spanning bold bridges of opportunity and reaching skyline heights!
+        </p>
+        <div class="note-signature">— Avishek Kumar Mandal</div>
+      </div>
+
+      <div class="celebration-actions">
+        <button class="btn-cad btn-gold" id="btn-more-fireworks">🎆 Launch More Fireworks</button>
+      </div>
+    </section>
+
+    <!-- CARD 2: SEPARATE DEDICATED QUOTES CARD (Dynamic reading-time transitions) -->
+    <section id="quotes-card" class="blueprint-card quotes-card">
+      <span class="corner-bl"></span>
+      <span class="corner-br"></span>
+
+      <div class="quotes-header">
+        <span>❝ REFLECTIONS FOR 2027</span>
+        <span id="quote-counter">1 / 105</span>
+      </div>
+
+      <div class="quote-stage">
+        <div class="quote-text" id="quote-text"></div>
+      </div>
+
+      <div class="quote-actions">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-cad" id="btn-prev-quote">⬅️ Prev</button>
+          <button class="btn-cad" id="btn-next-quote">Next ➡️</button>
+        </div>
+        <button class="btn-cad" id="btn-shuffle-quote">🔀 Random Quote</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Animated SVG Suspension Bridge & Skyline -->
+  <svg class="skyline-footer" id="skyline-svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+    <line x1="0" y1="150" x2="1440" y2="150" stroke="#00f0ff" stroke-width="2" class="draw-beam" />
+    <path d="M60 150 L60 45 L130 45 L130 150 M60 80 L130 80 M60 115 L130 115 M95 45 L95 150 M60 45 L130 80 M130 45 L60 80" fill="none" stroke="#00f0ff" stroke-width="1.4" class="draw-beam" />
+    <path d="M150 150 L150 75 L210 75 L210 150 M180 75 L180 150 M150 110 L210 110" fill="none" stroke="#00f0ff" stroke-width="1.2" class="draw-beam" />
+
+    <path d="M260 130 L1180 130 M260 140 L1180 140" fill="none" stroke="#00f0ff" stroke-width="2" class="draw-beam" />
+    <path d="M280 130 L300 140 L320 130 L340 140 L360 130 L380 140 L400 130 L420 140 L440 130 L460 140 L480 130 L500 140 L520 130 L540 140 L560 130 L580 140 L600 130 L620 140 L640 130 L660 140 L680 130 L700 140 L720 130 L740 140 L760 130 L780 140 L800 130 L820 140 L840 130 L860 140 L880 130 L900 140 L920 130 L940 140 L960 130 L980 140 L1000 130 L1020 140 L1040 130 L1060 140 L1080 130 L1100 140 L1120 130 L1140 140 L1160 130" fill="none" stroke="#00f0ff" stroke-width="1" class="draw-beam" />
+
+    <path d="M440 150 L450 20 L465 20 L475 150 M447 65 L468 65 M444 105 L471 105" fill="none" stroke="#00f0ff" stroke-width="2" class="draw-beam" />
+    <path d="M965 150 L975 20 L990 20 L1000 150 M972 65 L993 65 M969 105 L996 105" fill="none" stroke="#00f0ff" stroke-width="2" class="draw-beam" />
+
+    <path d="M260 130 Q360 110 457 22 Q720 135 982 22 Q1080 110 1180 130" fill="none" stroke="#38bdf8" stroke-width="2" class="draw-cable" />
+    <path d="M510 56 L510 130 M560 80 L560 130 M610 96 L610 130 M660 105 L660 130 M720 108 L720 130 M780 105 L780 130 M830 96 L830 130 M880 80 L880 130 M930 56 L930 130" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.7" class="draw-cable" />
+
+    <path d="M1230 150 L1230 60 L1295 60 L1295 150 M1230 90 L1295 90 M1230 120 L1295 120 M1262 60 L1262 150" fill="none" stroke="#00f0ff" stroke-width="1.3" class="draw-beam" />
+    <path d="M1315 150 L1315 30 L1375 30 L1375 150 M1345 15 L1345 30 M1315 70 L1375 70 M1315 110 L1375 110 M1315 30 L1375 70" fill="none" stroke="#00f0ff" stroke-width="1.5" class="draw-beam" />
+  </svg>
+
+  <script>
+    /* ==========================================================
+       1. 105 QUOTES DATABASE (Dynamic reading-time pacing)
+       ========================================================== */
+    const quotes = [
+      "“When your foundation runs deep and steady, no storm or tremor on earth can ever shake what you are building. Stand tall in 2027.”",
+      "“True strength is never the absence of pressure; it is the quiet equilibrium between tension and compression.”",
+      "“Some wait for clear roads to appear; builders lay the span and bridge the divide themselves.”",
+      "“No great monument rises overnight—it demands precision, patience through the curing of time, and quiet reinforcement within.”",
+      "“May the year ahead carry zero fractures in your spirit, deep resilience under weight, and unshakeable stability in every step.”",
+      "“A suspension cable bends under load only to carry greater weight across wider waters. Let flexibility be your strength.”",
+      "“Every arch stands tall because each stone leans into the next with shared purpose.”",
+      "“Heavy loads are not meant to break a well-crafted frame; they are the very test that proves its integrity.”",
+      "“Before reaching for the skyline, dig deep enough to meet solid bedrock.”",
+      "“What lies unseen beneath the surface decides how high the towers above can rise.”",
+      "“Depth precedes height. Every enduring ascent begins in quiet excavation.”",
+      "“Do not fear the weight of responsibility; a broader footing turns heavy pressure into grounded stability.”",
+      "“Soft ground tests your patience, but proper anchoring turns shifting soil into dependable support.”",
+      "“Build your habits like deep piles driven past doubt until they rest on something immovable.”",
+      "“When the base is level and true, every floor added above finds its natural balance.”",
+      "“Opposing forces do not destroy a balanced frame; they hold it upright.”",
+      "“Where pull meets push in right proportion, stillness is born even in motion.”",
+      "“Do not ask for a life without resistance; ask for the balance to transform resistance into poise.”",
+      "“Even the mightiest column relies on quiet counterweights to stay plumb through changing seasons.”",
+      "“Stability is not rigidity; it is the art of keeping your center of gravity aligned when the world tilts.”",
+      "“Every beam carries both its own weight and the dreams placed upon it—know your span and trust your core.”",
+      "“Strength without balance fractures early; balance without strength drifts aside. Cultivate both in 2027.”",
+      "“The secret of enduring grace is simple: distribute the burden evenly so no single pillar bears it all.”",
+      "“When forces gather against you, channel them downward into wisdom rather than letting them buckle your resolve.”",
+      "“Equilibrium is rarely loud; it looks like calm confidence holding steady against unseen currents.”",
+      "“Between overreaching and holding back lies the sweet spot where lasting works endure.”",
+      "“A cantilever reaches fearlessly into open air only because it is anchored twice as firmly behind.”",
+      "“Never envy someone else's height without respecting the counterweight holding them steady.”",
+      "“Grace under pressure is simply knowing how to transfer weight without losing your form.”",
+      "“Keep your center true, and even sudden shifts in fortune will settle back into harmony.”",
+      "“A bridge does not erase the chasm; it honors the distance while creating a path across.”",
+      "“Every connection you nurture is a span that carries kindness over difficult terrain.”",
+      "“Do not burn the piers that carried you through yesterday's floodwaters; widen them for tomorrow's crossing.”",
+      "“The longest spans succeed because every cable shares the rhythm of the wind.”",
+      "“When valleys feel impassable, remember that great crossings begin with a single anchored line.”",
+      "“Two distant shores only seem separate until someone dares to design the link between them.”",
+      "“Strong abutments are built on both sides of trust—give support as steadily as you receive it.”",
+      "“Progress is rarely a straight flat road; sometimes it is an elevated viaduct rising above obstacles.”",
+      "“Build bridges out of consistency, not impulse, and they will carry generations.”",
+      "“Even a modest footbridge changes the destiny of a valley when it connects the right two points.”",
+      "“Let your words in 2027 serve as reliable spans—clear, sturdy, and safe to walk upon.”",
+      "“A crossing needs both firm piers in the river and open clearance above the rising tide.”",
+      "“Distance shrinks wherever courage lays down the first girder.”",
+      "“Real connection holds firm not by force alone, but through measured tension across the whole span.”",
+      "“Keep building pathways where others only see barriers.”",
+      "“An arch never fights gravity; it curves gently to turn downward weight into mutual support.”",
+      "“The keystone looks small at the crown, yet without it, every stone beside it loses its lock.”",
+      "“Community is a masonry vault: each piece presses inward so the whole space beneath can breathe.”",
+      "“True teamwork means leaning together under pressure until the load makes everyone stronger.”",
+      "“No single block can hold the ceiling alone; greatness is always an arrangement of quiet partnerships.”",
+      "“A dome achieves vastness not by thickening its walls, but by perfecting its geometry.”",
+      "“Sometimes the smallest contribution placed at the exact right moment locks the entire effort into place.”",
+      "“When people share the burden proportionally, impossible roofs rise effortlessly.”",
+      "“Curving around a challenge often carries far more weight than charging straight into it.”",
+      "“Respect every supporting brick—even the hidden ones carry the crown.”",
+      "“Patience is curing time for the soul; rush the setting, and strength never reaches its peak.”",
+      "“Stone-in-the-making looks quiet while it hardens, yet invisible bonds are multiplying inside every hour.”",
+      "“Do not judge your growth in the first week; enduring strength takes quiet seasons to mature.”",
+      "“Steel hidden inside stone is what keeps a wall standing when sudden bending tries to snap it.”",
+      "“What reinforces you most is rarely visible from the outside—it is the discipline woven within.”",
+      "“Give your plans enough curing time before demanding full capacity from them.”",
+      "“Small daily mixtures of effort, poured consistently, harden into monuments over time.”",
+      "“Cracks appear when growth is rushed without moisture and care; nurture your progress steadily.”",
+      "“Reinforcement is placed precisely where future tension will strike—prepare wisely before storms arrive.”",
+      "“Quality in the unseen details is the only guarantee of longevity in the skyline.”",
+      "“Measure twice, align once, and let time lock your craftsmanship into permanence.”",
+      "“Never strip away your scaffolding before your inner framework can stand on its own.”",
+      "“Quiet preparation during calm seasons becomes unshakeable confidence during peak demand.”",
+      "“Tremors do not create weakness; they only reveal what was never anchored properly.”",
+      "“When lateral winds howl, a smart frame sways just enough to disperse the fury.”",
+      "“Damping is the wisdom of absorbing shock gracefully instead of echoing it back in anger.”",
+      "“A tall tower survives the gale not by resisting movement entirely, but by mastering its own sway.”",
+      "“Never match the frequency of chaos; stay out of resonance with panic.”",
+      "“Retaining walls hold back mountains not by pride, but by proper drainage behind them.”",
+      "“Relieve hidden pressure before it builds behind the surface, and your walls will endure for decades.”",
+      "“A storm tests every joint; tighten your values before the skies darken.”",
+      "“Resilience means returning to plumb after the fiercest gust passes.”",
+      "“Even the heaviest downpour cannot erode a path shaped with thoughtful slope and flow.”",
+      "“Give every excess emotion an outlet, just as wise builders give floodwaters a channel.”",
+      "“Bracing diagonally across your life keeps rectangles from collapsing into chaos.”",
+      "“Strength is proven not on opening day, but after a thousand winters and unexpected tremors.”",
+      "“Let challenges serve as proof-loading that confirms just how much you were built to carry.”",
+      "“Leave expansion joints in your expectations so heat and change never buckle your peace.”",
+      "“Even steel expands in summer and contracts in winter—allow yourself room to breathe across seasons.”",
+      "“Rigid pride shatters at the first deflection; ductile courage bends, adapts, and holds.”",
+      "“Know the difference between harmless deflection and true fatigue—rest before your limits wear thin.”",
+      "“A hinge at the right joint saves the entire frame from snapping under temperature shifts.”",
+      "“Flexibility is not weakness; it is energy absorption designed with foresight.”",
+      "“Allow small movements so large ruptures never have a reason to form.”",
+      "“Wear and tear are natural over long spans; periodic maintenance keeps legends young.”",
+      "“Listen to hairline warnings early, and you will never face a major collapse.”",
+      "“Strength that yields slightly under extreme shock outlives strength that refuses to bend.”",
+      "“Build margin into your schedule the way wise minds build safety factors into every calculation.”",
+      "“Never operate permanently at your breaking limit; keep a generous reserve for joy.”",
+      "“Start 2027 with a clean datum line—measure your growth from truth, not comparison.”",
+      "“Check your plumb line often; tiny tilts at the base become wide drifts at the summit.”",
+      "“Elevation feels effortless when every tier below was surveyed with honesty.”",
+      "“Do not mistake loud scaffolding for permanent work; focus on what remains after the noise leaves.”",
+      "“Symmetry pleases the eye, but honest alignment satisfies time.”",
+      "“Every great horizon starts as rough lines on a quiet blueprint—dare to draft boldly in 2027.”",
+      "“Keep your tolerances tight on integrity and wide on grace for others.”",
+      "“A lighthouse stands at the edge of crashing waves because its taper turns impact into deflection.”",
+      "“Turn setbacks into stepping stones, and steep slopes into terraced gardens.”",
+      "“As 2027 unfolds, build lightly on ego, deeply on character, and generously on connection.”",
+      "“May every threshold you cross in 2027 stand level, open wide, and welcome lasting peace.”"
+    ];
+
+    let currentQuoteIdx = 0;
+    let quoteTimeout = null;
+    let isTransitioning = false;
+
+    const quoteTextEl = document.getElementById('quote-text');
+    const quoteCounterEl = document.getElementById('quote-counter');
+
+    // Calculate reading time dynamically for an average English reader (~165 WPM on-screen reflection pace + settle buffer)
+    function getReadingDurationMs(text) {
+      const words = text.trim().split(/\s+/).length;
+      const duration = 2500 + (words * 365);
+      return Math.max(5500, Math.min(18000, duration));
+    }
+
+    function scheduleNextQuote() {
+      if (quoteTimeout) clearTimeout(quoteTimeout);
+      const waitMs = getReadingDurationMs(quotes[currentQuoteIdx]);
+      quoteTimeout = setTimeout(() => {
+        switchQuote((currentQuoteIdx + 1) % quotes.length);
+      }, waitMs);
+    }
+
+    function switchQuote(newIdx, immediate = false) {
+      if (isTransitioning) return;
+      if (quoteTimeout) clearTimeout(quoteTimeout);
+
+      currentQuoteIdx = newIdx;
+
+      if (immediate) {
+        quoteTextEl.textContent = quotes[currentQuoteIdx];
+        quoteCounterEl.textContent = `${currentQuoteIdx + 1} / ${quotes.length}`;
+        scheduleNextQuote();
+        return;
+      }
+
+      isTransitioning = true;
+      quoteTextEl.classList.add('transitioning-out');
+
+      setTimeout(() => {
+        quoteTextEl.classList.remove('transitioning-out');
+        quoteTextEl.classList.add('transitioning-in');
+        quoteTextEl.textContent = quotes[currentQuoteIdx];
+        quoteCounterEl.textContent = `${currentQuoteIdx + 1} / ${quotes.length}`;
+
+        void quoteTextEl.offsetWidth;
+        quoteTextEl.classList.remove('transitioning-in');
+        isTransitioning = false;
+        scheduleNextQuote();
+      }, 460);
+    }
+
+    // Initialize first quote immediately
+    switchQuote(0, true);
+
+    document.getElementById('btn-next-quote').addEventListener('click', () => {
+      switchQuote((currentQuoteIdx + 1) % quotes.length);
+    });
+
+    document.getElementById('btn-prev-quote').addEventListener('click', () => {
+      switchQuote((currentQuoteIdx - 1 + quotes.length) % quotes.length);
+    });
+
+    document.getElementById('btn-shuffle-quote').addEventListener('click', () => {
+      let randIdx = Math.floor(Math.random() * quotes.length);
+      if (randIdx === currentQuoteIdx) randIdx = (randIdx + 1) % quotes.length;
+      switchQuote(randIdx);
+    });
+
+
+    /* ==========================================================
+       2. WEB AUDIO API (Synthesized Chimes & Fireworks)
+       ========================================================== */
+    let audioEnabled = false;
+    let audioCtx = null;
+
+    document.getElementById('btn-audio').addEventListener('click', function() {
+      audioEnabled = !audioEnabled;
+      if (audioEnabled && !audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioEnabled && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      this.textContent = audioEnabled ? '🔊 Audio FX: ON' : '🔊 Audio FX: OFF';
+      if (audioEnabled) playTone(523.25, 0.15, 'sine');
+    });
+
+    function playTone(freq, duration, type = 'sine', volume = 0.08) {
+      if (!audioEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playCelebrationFanfare() {
+      if (!audioEnabled || !audioCtx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        setTimeout(() => playTone(freq, 0.45, 'triangle', 0.12), i * 130);
+      });
+    }
+
+    function playFireworkPop() {
+      if (!audioEnabled || !audioCtx) return;
+      const bufferSize = audioCtx.sampleRate * 0.25;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.04));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 600;
+
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.18;
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+
+    /* ==========================================================
+       3. LIVE COUNTDOWN & CELEBRATION STATE LOGIC
+       ========================================================== */
+    const cdSection = document.getElementById('countdown-section');
+    const celSection = document.getElementById('celebration-section');
+    const quotesCard = document.getElementById('quotes-card');
+    const statusInd = document.getElementById('status-indicator');
+    const skylineSvg = document.getElementById('skyline-svg');
+    const previewBtn = document.getElementById('btn-preview');
+
+    let isPreviewMode = false;
+    let isCelebrating = false;
+
+    const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+    function activateCelebration() {
+      if (isCelebrating) return;
+      isCelebrating = true;
+      cdSection.classList.add('hidden');
+      celSection.classList.remove('hidden');
+      quotesCard.classList.add('celebrating-quotes');
+      skylineSvg.classList.add('celebrating-skyline');
+      statusInd.textContent = 'STATUS: 2027 ACTIVE';
+      statusInd.style.color = '#fbbf24';
+      playCelebrationFanfare();
+      launchBurstCluster(6);
+    }
+
+    function restoreCountdown() {
+      isCelebrating = false;
+      celSection.classList.add('hidden');
+      cdSection.classList.remove('hidden');
+      quotesCard.classList.remove('celebrating-quotes');
+      skylineSvg.classList.remove('celebrating-skyline');
+      statusInd.textContent = 'STATUS: COUNTDOWN IN PROGRESS';
+      statusInd.style.color = '';
+    }
+
+    previewBtn.addEventListener('click', () => {
+      isPreviewMode = !isPreviewMode;
+      if (isPreviewMode) {
+        previewBtn.textContent = '⏱️ Back to Live Countdown';
+        activateCelebration();
+      } else {
+        previewBtn.textContent = '⚡ Preview Celebration (Test Midnight)';
+        if (Date.now() < targetDate) {
+          restoreCountdown();
+        }
+      }
+    });
+
+    let lastSec = -1;
+
+    function updateCountdown() {
+      if (isPreviewMode) return;
+
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        previewBtn.style.display = 'none';
+        activateCelebration();
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+      document.getElementById('bar-days').style.width = `${Math.min(100, (days / 365) * 100)}%`;
+      document.getElementById('bar-hours').style.width = `${(hours / 24) * 100}%`;
+      document.getElementById('bar-mins').style.width = `${(mins / 60) * 100}%`;
+      document.getElementById('bar-secs').style.width = `${(secs / 60) * 100}%`;
+
+      if (secs !== lastSec) {
+        lastSec = secs;
+        if (days === 0 && hours === 0 && mins === 0 && secs <= 10 && secs > 0) {
+          playTone(880, 0.08, 'square', 0.06);
+        }
+      }
+    }
+
+    setInterval(updateCountdown, 250);
+    updateCountdown();
+
+
+    /* ==========================================================
+       4. TRUSS NETWORK MESH CANVAS
+       ========================================================== */
+    const meshCanvas = document.getElementById('mesh-canvas');
+    const meshCtx = meshCanvas.getContext('2d');
+    let nodes = [];
+    const mouse = { x: null, y: null, radius: 160 };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    function initMesh() {
+      meshCanvas.width = window.innerWidth;
+      meshCanvas.height = window.innerHeight;
+      nodes = [];
+      const count = Math.min(75, Math.floor((meshCanvas.width * meshCanvas.height) / 18000));
+      for (let i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * meshCanvas.width,
+          y: Math.random() * meshCanvas.height,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 2 + 1.5
+        });
+      }
+    }
+
+    function animateMesh() {
+      meshCtx.clearRect(0, 0, meshCanvas.width, meshCanvas.height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > meshCanvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > meshCanvas.height) n.vy *= -1;
+
+        meshCtx.beginPath();
+        meshCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        meshCtx.fillStyle = isCelebrating ? 'rgba(251, 191, 36, 0.7)' : 'rgba(0, 240, 255, 0.65)';
+        meshCtx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 145) {
+            meshCtx.beginPath();
+            meshCtx.moveTo(n.x, n.y);
+            meshCtx.lineTo(m.x, m.y);
+            const alpha = (1 - dist / 145) * 0.28;
+            meshCtx.strokeStyle = isCelebrating
+              ? `rgba(251, 191, 36, ${alpha})`
+              : `rgba(0, 240, 255, ${alpha})`;
+            meshCtx.lineWidth = 1;
+            meshCtx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const dx = n.x - mouse.x;
+          const dy = n.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < mouse.radius) {
+            meshCtx.beginPath();
+            meshCtx.moveTo(n.x, n.y);
+            meshCtx.lineTo(mouse.x, mouse.y);
+            meshCtx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / mouse.radius) * 0.5})`;
+            meshCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateMesh);
+    }
+
+    initMesh();
+    animateMesh();
+
+
+    /* ==========================================================
+       5. PARABOLIC PRECISION FIREWORKS CANVAS
+       ========================================================== */
+    const fwCanvas = document.getElementById('fireworks-canvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    let rockets = [];
+    let sparks = [];
+
+    function resizeFireworks() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    resizeFireworks();
+
+    window.addEventListener('resize', () => {
+      initMesh();
+      resizeFireworks();
+    });
+
+    const fwColors = ['#00f0ff', '#fbbf24', '#38bdf8', '#fde047', '#f472b6', '#a7f3d0'];
+
+    function launchRocket(targetX, targetY) {
+      const startX = targetX || (Math.random() * fwCanvas.width * 0.7 + fwCanvas.width * 0.15);
+      const startY = fwCanvas.height;
+      const destY = targetY || (Math.random() * fwCanvas.height * 0.42 + fwCanvas.height * 0.12);
+      const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+
+      rockets.push({
+        x: startX,
+        y: startY,
+        vy: -Math.sqrt(2 * 0.18 * (startY - destY)),
+        vx: (Math.random() - 0.5) * 1.5,
+        color
+      });
+    }
+
+    function createExplosion(x, y, color) {
+      playFireworkPop();
+      const count = 52;
+      const isGeodesic = Math.random() > 0.45;
+      for (let i = 0; i < count; i++) {
+        const angle = isGeodesic ? (Math.PI * 2 * i) / count : Math.random() * Math.PI * 2;
+        const speed = isGeodesic ? (Math.random() * 1.5 + 3.5) : (Math.random() * 5 + 1.5);
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          color
+        });
+      }
+    }
+
+    function launchBurstCluster(count = 4) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => launchRocket(), i * 240);
+      }
+    }
+
+    document.getElementById('btn-more-fireworks').addEventListener('click', () => {
+      launchBurstCluster(6);
+    });
+
+    function animateFireworks() {
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+      if (isCelebrating && Math.random() < 0.035) {
+        launchRocket();
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.18;
+
+        fwCtx.beginPath();
+        fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+        fwCtx.fillStyle = r.color;
+        fwCtx.fill();
+
+        if (r.vy >= 0) {
+          createExplosion(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.06;
+        s.vx *= 0.985;
+        s.alpha -= s.decay;
+
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        fwCtx.save();
+        fwCtx.globalAlpha = s.alpha;
+        fwCtx.beginPath();
+        fwCtx.arc(s.x, s.y, 2, 0, Math.PI * 2);
+        fwCtx.fillStyle = s.color;
+        fwCtx.shadowBlur = 10;
+        fwCtx.shadowColor = s.color;
+        fwCtx.fill();
+        fwCtx.restore();
+      }
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    animateFireworks();
+  </script>
+</body>
+</html>
